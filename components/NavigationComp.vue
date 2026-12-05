@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { useRoute } from 'nuxt/app';
 import { useColor } from '~/composables/useColor';
-import FareHarborLogo from 'assets/icons/FareHarborLogo.vue';
+import { HugeiconsIcon } from '@hugeicons/vue';
+import { CircleArrowRight02Icon } from '@hugeicons/core-free-icons';
 import { useIsScrollY0 } from '~/composables/useIsScrollY0';
 import { useScreenSizes } from '~/composables/useScreenSizes';
 import { useIsInTour } from '~/composables/useIsInTour';
+import { useBooking } from '~/composables/useBooking';
 
 const routes = [
   { path: '/', name: 'Home' },
@@ -24,6 +26,7 @@ const selectedLinkXPosition = ref<number | null>(null);
 const { isScrollY0 } = useIsScrollY0();
 const { isLargeMobile } = useScreenSizes();
 const { isInTour } = useIsInTour();
+const { bookingLabel, openBooking } = useBooking();
 const isModalOpen = ref(false);
 
 const widthWatcher = new ResizeObserver(() => {
@@ -77,15 +80,11 @@ watch(
     changeSelectedMarkerPosition();
   },
 );
-
-function toFareHarbor() {
-  return !FH.open({ shortname: 'boutiquetoursmexico', flow: 278797 });
-}
 </script>
 
 <template>
   <div
-    class="fixed z-50 -mt-25 -ml-12.5 h-50 w-[calc(100%+100px)] blur-md transition-all duration-200 ease-in-out"
+    class="fixed z-50 -mt-25 -ml-12.5 h-50 w-[calc(100%+100px)] blur-md transition-all duration-150 ease-in-out"
     :class="!isScrollY0 && navBlurClass"
   />
   <div class="fixed z-50 w-full" ref="navbar">
@@ -108,9 +107,9 @@ function toFareHarbor() {
 
       <nav class="laptop:gap-8 flex justify-center gap-4" id="menu">
         <div
-          class="tablet:bottom-5.5 absolute bottom-5 h-1.5 rounded-[35px] transition-all"
+          class="tablet:bottom-6 absolute bottom-5 h-px rounded-[35px] transition-all"
           :class="{
-            'bg-sky-300/85 dark:bg-sky-600/85': !isInTour,
+            'bg-sky-400/85 dark:bg-sky-600/85': !isInTour,
             'bg-stone-950/85 dark:bg-stone-100/85': isInTour,
           }"
           ref="marker"
@@ -122,7 +121,7 @@ function toFareHarbor() {
             :id="route.path"
             class="font-display pt-1 pb-1 tracking-tighter text-stone-950 uppercase dark:text-stone-100"
           >
-            <NuxtLink :to="route.path" class="relative font-medium">
+            <NuxtLink :to="route.path" class="relative font-normal">
               {{ route.name }}
             </NuxtLink>
           </li>
@@ -131,12 +130,14 @@ function toFareHarbor() {
 
       <div class="flex items-center justify-end gap-4" v-if="!isLargeMobile">
         <button
-          @click="toFareHarbor"
-          class="group font-display tablet:pr-2 fine:bg-sky-200/70 flex items-center justify-center rounded-full bg-sky-200 p-2 pl-4 text-base font-medium tracking-tighter whitespace-nowrap uppercase drop-shadow-[0px_10px_25px_rgba(0,0,0,0.20)] transition-all duration-300 ease-in-out dark:bg-sky-600"
+          @click="openBooking"
+          class="group font-display tablet:pr-2 flex cursor-pointer items-center justify-center rounded-full bg-sky-200 p-2 pl-4 text-base font-normal tracking-tighter whitespace-nowrap uppercase ring-1 ring-black/5 transition-all delay-50 duration-200 ease-in-out ring-inset dark:bg-sky-600 dark:ring-white/10"
         >
-          Book now
-          <FareHarborLogo
-            class="ml-3 h-8 w-8 fill-stone-200 transition-all group-hover:rotate-20"
+          {{ bookingLabel }}
+          <HugeiconsIcon
+            :icon="CircleArrowRight02Icon"
+            :stroke-width="1.5"
+            class="ml-2.5 size-6 transition-transform delay-50 duration-200 ease-out group-hover:-rotate-45"
           />
         </button>
       </div>

@@ -1,11 +1,9 @@
 <script setup lang="ts">
-import FareHarborLogo from 'assets/icons/FareHarborLogo.vue';
-import { useHasScrolledToBottom } from '~/composables/useHasScrolledToBottom';
+import { HugeiconsIcon } from '@hugeicons/vue';
+import { CircleArrowRight02Icon } from '@hugeicons/core-free-icons';
+import { useBooking } from '~/composables/useBooking';
 
-const { hasScrolledToBottom } = useHasScrolledToBottom();
-function goToFareHarbor() {
-  return !FH.open({ shortname: 'boutiquetoursmexico', flow: 278797 });
-}
+const { bookingLabel, openBooking } = useBooking();
 </script>
 
 <template>
@@ -14,11 +12,15 @@ function goToFareHarbor() {
       class="fixed bottom-0 left-0 right-0 z-30 flex justify-center px-4 pb-6"
     >
       <button
-        @click="goToFareHarbor"
-        class="flex items-center justify-center whitespace-nowrap rounded-full bg-sky-200 p-2 pl-4 text-base font-medium uppercase drop-shadow-[0px_10px_25px_rgba(0,0,0,0.20)] tablet:pr-2 dark:bg-sky-600 font-display"
+        @click="openBooking"
+        class="font-display tablet:pr-2 flex cursor-pointer items-center justify-center rounded-full bg-sky-200 p-2 pl-4 text-base font-normal tracking-tighter whitespace-nowrap uppercase ring-1 ring-inset ring-black/5 dark:bg-sky-600 dark:ring-white/10"
       >
-        Book now
-        <FareHarborLogo class="ml-3 h-8 w-8 fill-stone-200" />
+        {{ bookingLabel }}
+        <HugeiconsIcon
+          :icon="CircleArrowRight02Icon"
+          :stroke-width="1.5"
+          class="ml-2.5 size-6"
+        />
       </button>
     </div>
   </Teleport>
