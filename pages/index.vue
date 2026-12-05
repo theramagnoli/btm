@@ -9,7 +9,7 @@ import {
   ArrowTopRightOnSquareIcon,
 } from '@heroicons/vue/16/solid';
 import { watch, ref } from 'vue';
-import { Review } from '~/types/Review';
+import type { Review } from '~/types/Review';
 
 const testimonialChunks = ref<Review[][]>([]);
 const isTablet = useMediaQuery('(max-width: 999px)');
@@ -38,7 +38,7 @@ watch(isTablet, adjustTestimonialChunks, { immediate: true });
     >
       <div class="m-auto w-full space-y-6 px-6 laptop:px-0">
         <h1
-          class="bg-gradient-to-tl from-sky-500 to-green-500 bg-clip-text text-4xl tracking-tight text-transparent brightness-[.85] tablet:text-5xl dark:text-transparent"
+          class="bg-linear-to-tl from-sky-500 to-green-500 bg-clip-text text-4xl tracking-tight text-transparent brightness-[.85] tablet:text-5xl dark:text-transparent"
         >
           Not a tour, <br />
           but an amazing <br />
@@ -50,7 +50,7 @@ watch(isTablet, adjustTestimonialChunks, { immediate: true });
         </p>
         <NuxtLink
           to="/tours"
-          class="group relative flex cursor-pointer items-center justify-between gap-2 overflow-hidden rounded-[20px] bg-green-300 p-4 pl-5 text-base/snug transition-all duration-300 ease-in-out fine:bg-opacity-85 fine:hover:bg-opacity-100 dark:bg-green-600 dark:fine:bg-opacity-85"
+          class="group relative flex cursor-pointer items-center justify-between gap-2 overflow-hidden rounded-[20px] bg-green-300 p-4 pl-5 text-base/snug transition-all duration-300 ease-in-out fine:bg-green-300/85 fine:hover:bg-green-300 dark:bg-green-600 dark:fine:bg-green-600/85"
         >
           <WavesPatternGradient
             class="absolute right-0 opacity-10 transition-all duration-700 ease-in-out group-hover:translate-x-4 group-hover:scale-110 group-hover:opacity-40"
@@ -76,7 +76,7 @@ watch(isTablet, adjustTestimonialChunks, { immediate: true });
         </li>
       </ul>
       <h1
-        class="mb-6 bg-gradient-to-tl from-emerald-500 to-sky-500 bg-clip-text px-6 text-center tracking-tight text-transparent brightness-[.85] dark:text-transparent"
+        class="mb-6 bg-linear-to-tl from-emerald-500 to-sky-500 bg-clip-text px-6 text-center tracking-tight text-transparent brightness-[.85] dark:text-transparent"
       >
         We help you discover the best of Mexico!
       </h1>
@@ -85,7 +85,7 @@ watch(isTablet, adjustTestimonialChunks, { immediate: true });
     <Separator />
     <section>
       <h1
-        class="mb-4 bg-gradient-to-tl from-green-500 to-emerald-500 bg-clip-text px-6 text-center tracking-tight text-transparent brightness-[.85] dark:text-transparent"
+        class="mb-4 bg-linear-to-tl from-green-500 to-emerald-500 bg-clip-text px-6 text-center tracking-tight text-transparent brightness-[.85] dark:text-transparent"
       >
         Don't just take our word for it
       </h1>
@@ -104,7 +104,7 @@ watch(isTablet, adjustTestimonialChunks, { immediate: true });
           <li
             v-for="(testimonial, idx) in testimonialChunk"
             :key="idx"
-            class="grid cursor-pointer items-center justify-center gap-2 rounded-[20px] bg-green-300 p-4 fine:bg-opacity-85 dark:bg-green-600 dark:fine:bg-opacity-85"
+            class="grid cursor-pointer items-center justify-center gap-2 rounded-[20px] bg-green-300 p-4 fine:bg-green-300/85 dark:bg-green-600 dark:fine:bg-green-600/85"
             @click="selectedReview = testimonial"
           >
             <p>
@@ -122,7 +122,7 @@ watch(isTablet, adjustTestimonialChunks, { immediate: true });
     <Separator />
     <section>
       <h1
-        class="mb-6 bg-gradient-to-tl from-sky-500 to-green-500 bg-clip-text px-6 text-center tracking-tight text-transparent brightness-[.85] dark:text-transparent"
+        class="mb-6 bg-linear-to-tl from-sky-500 to-green-500 bg-clip-text px-6 text-center tracking-tight text-transparent brightness-[.85] dark:text-transparent"
       >
         Frequently asked questions
       </h1>
@@ -176,7 +176,7 @@ watch(isTablet, adjustTestimonialChunks, { immediate: true });
           />
         </div>
         <a
-          class="flex cursor-pointer items-center justify-between gap-2 rounded-[20px] bg-green-300 p-4 pl-5 text-base/snug transition-all duration-300 ease-in-out fine:bg-opacity-85 fine:hover:bg-opacity-100 dark:bg-green-600 fine:dark:bg-opacity-85"
+          class="flex cursor-pointer items-center justify-between gap-2 rounded-[20px] bg-green-300 p-4 pl-5 text-base/snug transition-all duration-300 ease-in-out fine:bg-green-300/85 fine:hover:bg-green-300 dark:bg-green-600 fine:dark:bg-green-600/85"
           :href="selectedReview?.url"
           target="_blank"
         >

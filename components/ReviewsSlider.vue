@@ -6,7 +6,7 @@ import {
   ChevronRightIcon,
   StarIcon,
 } from '@heroicons/vue/16/solid';
-import { Review } from '~/types/Review';
+import type { Review } from '~/types/Review';
 
 const emit = defineEmits<{
   (event: 'review-clicked', data: Review): void;

@@ -1,4 +1,4 @@
-import { Tour } from '~/types/Tour';
+import type { Tour } from '~/types/Tour';
 export const tours: Tour[] = [
   {
     id: 'ChichenItza',

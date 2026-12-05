@@ -1,6 +1,7 @@
 {
   "version": "2.1",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "nuxt dev --host",
     "generate": "nuxt generate",
@@ -10,21 +11,19 @@
     "format": "prettier --write ."
   },
   "devDependencies": {
-    "@nuxt/image-edge": "1.0.0-28008586.381b906",
-    "nuxt": "^3.7.1",
-    "postcss": "8.4.31",
-    "prettier": "^3.2.5",
-    "prettier-plugin-tailwindcss": "^0.5.12",
-    "tailwindcss": "^3.4.0"
+    "@nuxt/image": "^2.2.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "nuxt": "^4.7.1",
+    "prettier": "^3.10.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3"
   },
   "dependencies": {
-    "@heroicons/vue": "2.1.1",
-    "@pinia/nuxt": "0.4.7",
-    "@vueuse/core": "9.13.0",
-    "pinia": "2.0.33",
-    "ts-node": "10.9.1"
-  },
-  "overrides": {
-    "vue": "latest"
+    "@heroicons/vue": "^2.2.0",
+    "@pinia/nuxt": "^1.0.3",
+    "@vueuse/core": "^15.1.0",
+    "pinia": "^4.1.0",
+    "ts-node": "^10.9.2"
   }
 }

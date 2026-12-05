@@ -13,6 +13,9 @@ const routes = [
 
 const route = useRoute();
 const { colorClass } = useColor();
+const navBlurClass = computed(() =>
+  colorClass.value.replace(/\bbg-([\w-]+)\b/g, 'bg-$1/99'),
+);
 const marker = ref<HTMLElement | null>(null);
 const navbar = ref<HTMLElement | null>(null);
 const selectedLink = ref<HTMLElement | null>(null);
@@ -82,8 +85,8 @@ function toFareHarbor() {
 
 <template>
   <div
-    class="fixed z-50 -ml-[50px] -mt-[100px] h-[200px] w-[calc(100%+100px)] bg-opacity-99 blur-md transition-all duration-200 ease-in-out"
-    :class="!isScrollY0 && colorClass"
+    class="fixed z-50 -ml-[50px] -mt-[100px] h-[200px] w-[calc(100%+100px)] blur-md transition-all duration-200 ease-in-out"
+    :class="!isScrollY0 && navBlurClass"
   />
   <div class="fixed z-50 w-full" ref="navbar">
     <div
@@ -105,10 +108,10 @@ function toFareHarbor() {
 
       <nav class="flex justify-center gap-4 laptop:gap-8" id="menu">
         <div
-          class="absolute bottom-5 h-1 rounded-[35px] bg-opacity-85 transition-all tablet:bottom-6 dark:bg-opacity-85"
+          class="absolute bottom-5 h-1 rounded-[35px] transition-all tablet:bottom-6"
           :class="{
-            'bg-sky-300 dark:bg-sky-600': !isInTour,
-            'bg-stone-950 dark:bg-stone-100': isInTour,
+            'bg-sky-300/85 dark:bg-sky-600/85': !isInTour,
+            'bg-stone-950/85 dark:bg-stone-100/85': isInTour,
           }"
           ref="marker"
         />
@@ -129,7 +132,7 @@ function toFareHarbor() {
       <div class="flex items-center justify-end gap-4" v-if="!isLargeMobile">
         <button
           @click="toFareHarbor"
-          class="group flex items-center justify-center whitespace-nowrap rounded-full bg-sky-200 p-2 pl-4 font-display text-base font-medium uppercase drop-shadow-[0px_10px_25px_rgba(0,0,0,0.20)] transition-all duration-300 ease-in-out tablet:pr-2 fine:bg-opacity-70 dark:bg-sky-600"
+          class="group flex items-center justify-center whitespace-nowrap rounded-full bg-sky-200 p-2 pl-4 font-display text-base font-medium uppercase drop-shadow-[0px_10px_25px_rgba(0,0,0,0.20)] transition-all duration-300 ease-in-out tablet:pr-2 fine:bg-sky-200/70 dark:bg-sky-600"
         >
           Book now
           <FareHarborLogo

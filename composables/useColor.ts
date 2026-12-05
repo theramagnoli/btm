@@ -1,6 +1,6 @@
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
-import { TourId } from '~/types/TourId';
+import type { TourId } from '~/types/TourId';
 import { getTourColor } from '~/helpers/getTourColor';
 
 export function useColor() {

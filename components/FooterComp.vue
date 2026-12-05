@@ -13,10 +13,10 @@ import { PhoneIcon, AtSymbolIcon } from '@heroicons/vue/16/solid';
     >
       <div class="absolute inset-0 -z-10 bg-green-300 dark:bg-green-600">
         <div
-          class="absolute -right-24 -top-64 aspect-square h-[28rem] animate-interchange-l rounded-full bg-gradient-to-t from-emerald-300 to-green-300 opacity-70 blur-[150px] filter tablet:h-[50rem] dark:from-emerald-700 dark:to-green-600"
+          class="absolute -right-24 -top-64 aspect-square h-[28rem] animate-interchange-l rounded-full bg-linear-to-t from-emerald-300 to-green-300 opacity-70 blur-[150px] filter tablet:h-[50rem] dark:from-emerald-700 dark:to-green-600"
         />
         <div
-          class="absolute -left-40 -top-64 aspect-square h-[28rem] animate-interchange-r rounded-full bg-gradient-to-t from-sky-200 to-sky-300 opacity-70 blur-[150px] filter tablet:h-[50rem] dark:from-sky-600 dark:to-sky-700"
+          class="absolute -left-40 -top-64 aspect-square h-[28rem] animate-interchange-r rounded-full bg-linear-to-t from-sky-200 to-sky-300 opacity-70 blur-[150px] filter tablet:h-[50rem] dark:from-sky-600 dark:to-sky-700"
         />
       </div>
       <div
@@ -93,7 +93,7 @@ import { PhoneIcon, AtSymbolIcon } from '@heroicons/vue/16/solid';
               <a
                 href="https://www.instagram.com/boutiquetoursmexico/"
                 target="_blank"
-                class="flex size-10 items-center justify-center rounded-[15px] border-stone-200 bg-gradient-to-bl from-indigo-600 via-pink-600 to-yellow-500"
+                class="flex size-10 items-center justify-center rounded-[15px] border-stone-200 bg-linear-to-bl from-indigo-600 via-pink-600 to-yellow-500"
               >
                 <InstagramLogo class="size-6 fill-white stroke-transparent" />
               </a>

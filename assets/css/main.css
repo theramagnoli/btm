@@ -1,47 +1,126 @@
 @import url('https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap');
+@import 'tailwindcss';
 
-@tailwind base;
-@tailwind components;
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant coarse (@media (pointer: coarse));
+@custom-variant fine (@media (pointer: fine));
+@custom-variant child (& > *);
+@custom-variant child-hover (& > *:hover);
 
-:root {
-  font-size: 16px;
+@theme {
+  --font-sans: Lexend, sans-serif;
+  --font-display: Lexend, sans-serif;
+
+  --breakpoint-sm: initial;
+  --breakpoint-md: initial;
+  --breakpoint-lg: initial;
+  --breakpoint-xl: initial;
+  --breakpoint-2xl: initial;
+  --breakpoint-tablet: 550px;
+  --breakpoint-laptop: 1000px;
+  --breakpoint-desktop: 1400px;
+
+  --opacity-99: 0.99;
+
+  --grid-template-columns-300px: repeat(auto-fill, minmax(300px, 1fr));
+  --grid-template-columns-350px: repeat(auto-fill, minmax(350px, 1fr));
+
+  --animate-blob: blob 10s infinite;
+  --animate-interchange-r: interchange-r 20s infinite;
+  --animate-interchange-l: interchange-l 20s infinite;
+
+  @keyframes blob {
+    0% {
+      transform: translate(0, 0) scale(1);
+    }
+    25% {
+      transform: translate(5vw, 5vh) scale(1.2);
+    }
+    50% {
+      transform: translate(-10vw, 5vh) scale(1);
+    }
+    75% {
+      transform: translate(10vw, -20vh) scale(1.2);
+    }
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+  }
+
+  @keyframes interchange-l {
+    0% {
+      transform: translate(0, 0);
+    }
+    50% {
+      transform: translate(-60%, 0);
+    }
+    100% {
+      transform: translate(0, 0);
+    }
+  }
+
+  @keyframes interchange-r {
+    0% {
+      transform: translate(0, 0);
+    }
+    50% {
+      transform: translate(60%, 0);
+    }
+    100% {
+      transform: translate(0, 0);
+    }
+  }
 }
 
-body {
-  position: relative;
+/* Match the old custom radial helper using Tailwind v4 gradient stop vars */
+@utility bg-gradient-radial-to-t {
+  --tw-gradient-position: 110% 100% at 50% 115%;
+  background-image: radial-gradient(var(--tw-gradient-stops));
 }
 
-html:has(.dark) {
-  background: black;
-}
+@source inline("{dark:,}bg-{green,lime,sky,stone,emerald,cyan,yellow,slate,blue}-{50,300,700,900}{,/50,/80,/99}");
+@source inline("hover:bg-{green,lime,sky,stone,emerald,cyan,yellow,slate,blue}-{50,300}/80");
+@source inline("{dark:,}bg-stone-{50,950}{,/99}");
 
-h1 {
-  @apply font-display text-3xl font-bold text-stone-900 tablet:text-4xl/snug dark:text-stone-200;
-}
+@layer base {
+  :root {
+    font-size: 16px;
+  }
 
-h2 {
-  @apply w-3/4 font-display text-2xl font-semibold text-stone-950 dark:text-stone-200;
-}
+  body {
+    position: relative;
+  }
 
-h3 {
-  @apply font-display text-base font-normal text-stone-200;
-}
+  html:has(.dark) {
+    background: black;
+  }
 
-p,
-ul,
-span,
-div {
-  @apply text-base/relaxed tracking-wide text-stone-800 dark:text-stone-200;
-}
+  h1 {
+    @apply font-display text-3xl font-bold text-stone-900 tablet:text-4xl/snug dark:text-stone-200;
+  }
 
-[id^='slider']::-webkit-scrollbar {
-  display: none;
-}
+  h2 {
+    @apply w-3/4 font-display text-2xl font-semibold text-stone-950 dark:text-stone-200;
+  }
 
-[id^='slider'] {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
+  h3 {
+    @apply font-display text-base font-normal text-stone-200;
+  }
 
-@tailwind utilities;
+  p,
+  ul,
+  span,
+  div {
+    @apply text-base/relaxed tracking-wide text-stone-800 dark:text-stone-200;
+  }
+
+  [id^='slider']::-webkit-scrollbar {
+    display: none;
+  }
+
+  [id^='slider'] {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}

@@ -53,7 +53,7 @@ preloadImages();
           />
         </Transition>
         <div
-          class="absolute bottom-0 left-0 right-0 h-32 w-auto overflow-hidden rounded-b-sm rounded-t-sm bg-gradient-radial-to-t from-gray-900 p-4"
+          class="absolute bottom-0 left-0 right-0 h-32 w-auto overflow-hidden rounded-b-xs rounded-t-xs bg-gradient-radial-to-t from-gray-900 p-4"
         >
           <p
             :class="`absolute inset-x-4 bottom-4 flex items-center justify-between rounded-[20px] p-4 font-medium backdrop-blur-lg transition-all bg-${tourColorDict[tour.id]}-300 dark:bg-${tourColorDict[tour.id]}-700`"

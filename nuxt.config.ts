@@ -1,6 +1,8 @@
+import tailwindcss from '@tailwindcss/vite';
 import { defineNuxtConfig } from 'nuxt/config';
 
 export default defineNuxtConfig({
+  compatibilityDate: '2025-07-15',
   css: ['assets/css/main.css', 'assets/css/animations.css'],
   app: {
     head: {
@@ -40,7 +42,7 @@ export default defineNuxtConfig({
       script: [{ src: 'https://fareharbor.com/embeds/api/v1/' }],
     },
   },
-  modules: ['@pinia/nuxt', '@nuxt/image-edge'],
+  modules: ['@pinia/nuxt', '@nuxt/image'],
   nitro: {
     prerender: {
       routes: [
@@ -57,8 +59,8 @@ export default defineNuxtConfig({
       ],
     },
   },
-  postcss: {
-    plugins: { tailwindcss: {}, autoprefixer: {} },
+  vite: {
+    plugins: [tailwindcss()],
   },
   ssr: false,
 });
