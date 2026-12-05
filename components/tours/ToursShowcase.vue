@@ -34,7 +34,7 @@ preloadImages();
       :to="`/tours/${tour.id}`"
       v-for="(tour, i) of tours"
       :key="tour"
-      class="group relative grid h-[300px]"
+      class="group relative grid h-80"
     >
       <div
         class="relative h-full overflow-hidden rounded-[30px] border-green-50/20"
@@ -48,22 +48,22 @@ preloadImages();
             v-if="isImageLoaded[i]"
           />
           <div
-            class="absolute inset-0 h-full w-full animate-pulse rounded-[30px] bg-gray-500 opacity-30 laptop:rounded-none"
+            class="laptop:rounded-none absolute inset-0 h-full w-full animate-pulse rounded-[30px] bg-gray-500 opacity-30"
             v-else
           />
         </Transition>
         <div
-          class="absolute bottom-0 left-0 right-0 h-32 w-auto overflow-hidden rounded-b-xs rounded-t-xs bg-gradient-radial-to-t from-gray-900 p-4"
+          class="bg-gradient-radial-to-t absolute right-0 bottom-0 left-0 h-32 w-auto overflow-hidden rounded-t-xs rounded-b-xs from-gray-900 p-4"
         >
           <p
-            :class="`absolute inset-x-4 bottom-4 flex items-center justify-between rounded-[20px] p-4 font-medium backdrop-blur-lg transition-all bg-${tourColorDict[tour.id]}-300 dark:bg-${tourColorDict[tour.id]}-700`"
+            :class="`font-display absolute inset-x-4 bottom-4 flex items-center justify-between rounded-[20px] p-4 font-medium -tracking-widest backdrop-blur-lg transition-all bg-${tourColorDict[tour.id]}-300 dark:bg-${tourColorDict[tour.id]}-700`"
           >
             {{ tour.title }}
           </p>
         </div>
         <div
           v-if="tour.id === 'YolasBiking'"
-          class="absolute right-4 top-4 flex items-center rounded-[20px] bg-yellow-500 px-3 py-2 text-sm font-semibold dark:bg-yellow-600"
+          class="absolute top-4 right-4 flex items-center rounded-[20px] bg-yellow-500 px-3 py-2 text-sm font-semibold dark:bg-yellow-600"
         >
           <SparklesIcon class="mr-2 h-3 w-3" /> NEW
         </div>

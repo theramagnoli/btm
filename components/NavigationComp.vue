@@ -120,7 +120,7 @@ function toFareHarbor() {
             v-for="route in routes"
             :key="route.path"
             :id="route.path"
-            class="pb-1 pt-1 font-display uppercase tracking-wider text-stone-950 dark:text-stone-100"
+            class="pb-1 pt-1 font-display uppercase tracking-wide text-stone-950 dark:text-stone-100"
           >
             <NuxtLink :to="route.path" class="relative font-medium">
               {{ route.name }}

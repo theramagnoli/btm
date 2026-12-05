@@ -31,14 +31,14 @@ watch(isTablet, adjustTestimonialChunks, { immediate: true });
 
 <template>
   <div
-    class="m-auto flex min-h-[calc(100vh-234px)] flex-col overflow-hidden pb-16 pt-[120px] text-stone-900 laptop:max-w-5xl laptop:pt-[100px] dark:text-stone-200"
+    class="laptop:max-w-5xl laptop:pt-25 m-auto flex min-h-[calc(100vh-234px)] flex-col overflow-hidden pt-30 pb-16 text-stone-900 dark:text-stone-200"
   >
     <section
-      class="grid items-end justify-around gap-x-8 laptop:flex desktop:mt-4 desktop:gap-x-16 laptop:mx-6"
+      class="laptop:flex desktop:mt-4 desktop:gap-x-16 laptop:mx-6 grid items-end justify-around gap-x-8"
     >
-      <div class="m-auto w-full space-y-6 px-6 laptop:px-0">
+      <div class="laptop:px-0 m-auto w-full space-y-6 px-6">
         <h1
-          class="bg-linear-to-tl from-sky-500 to-green-500 bg-clip-text text-4xl tracking-tight text-transparent brightness-[.85] tablet:text-5xl dark:text-transparent"
+          class="tablet:text-5xl bg-linear-to-tl from-sky-600 to-green-600 bg-clip-text text-4xl -tracking-widest text-transparent dark:text-transparent"
         >
           Not a tour, <br />
           but an amazing <br />
@@ -50,7 +50,7 @@ watch(isTablet, adjustTestimonialChunks, { immediate: true });
         </p>
         <NuxtLink
           to="/tours"
-          class="group relative flex cursor-pointer items-center justify-between gap-2 overflow-hidden rounded-[20px] bg-green-300 p-4 pl-5 text-base/snug transition-all duration-300 ease-in-out fine:bg-green-300/85 fine:hover:bg-green-300 dark:bg-green-600 dark:fine:bg-green-600/85"
+          class="group fine:bg-green-300/85 fine:hover:bg-green-300 dark:fine:bg-green-600/85 relative flex cursor-pointer items-center justify-between gap-2 overflow-hidden rounded-[20px] bg-green-300 p-4 pl-5 text-base/snug transition-all duration-300 ease-in-out dark:bg-green-600"
         >
           <WavesPatternGradient
             class="absolute right-0 opacity-10 transition-all duration-700 ease-in-out group-hover:translate-x-4 group-hover:scale-110 group-hover:opacity-40"
@@ -66,17 +66,18 @@ watch(isTablet, adjustTestimonialChunks, { immediate: true });
     <Separator />
     <section class="flex w-full flex-col items-center justify-center">
       <ul
-        class="mx-6 mb-8 flex max-w-2xl flex-row flex-wrap items-center gap-2 child:flex child:items-center child:gap-x-2 tablet:justify-center"
+        class="child:flex child:items-center child:gap-x-2 tablet:justify-center mx-6 mb-8 flex max-w-2xl flex-row flex-wrap items-center gap-2"
       >
         <li v-for="benefit in benefits">
-          <span class="-my-4 pb-1 text-6xl font-bold text-sky-300 dark:text-sky-700 font-display"
+          <span
+            class="font-display -my-4 pb-1 text-6xl font-bold text-sky-300 dark:text-sky-700"
             >·</span
           >
           {{ benefit }}
         </li>
       </ul>
       <h1
-        class="mb-6 bg-linear-to-tl from-emerald-500 to-sky-500 bg-clip-text px-6 text-center tracking-tight text-transparent brightness-[.85] dark:text-transparent"
+        class="mb-6 bg-linear-to-tl from-emerald-500 to-sky-500 bg-clip-text px-6 text-center -tracking-widest text-transparent dark:text-transparent"
       >
         We help you discover the best of Mexico!
       </h1>
@@ -85,7 +86,7 @@ watch(isTablet, adjustTestimonialChunks, { immediate: true });
     <Separator />
     <section>
       <h1
-        class="mb-4 bg-linear-to-tl from-green-500 to-emerald-500 bg-clip-text px-6 text-center tracking-tight text-transparent brightness-[.85] dark:text-transparent"
+        class="mb-4 bg-linear-to-tl from-green-500 to-emerald-500 bg-clip-text px-6 text-center -tracking-widest text-transparent dark:text-transparent"
       >
         Don't just take our word for it
       </h1>
@@ -94,7 +95,7 @@ watch(isTablet, adjustTestimonialChunks, { immediate: true });
       </p>
 
       <div
-        class="desktop-px-0 grid gap-6 px-6 tablet:grid-cols-2 laptop:grid-cols-3"
+        class="desktop-px-0 tablet:grid-cols-2 laptop:grid-cols-3 grid gap-6 px-6"
       >
         <ul
           v-for="(testimonialChunk, index) in testimonialChunks"
@@ -104,7 +105,7 @@ watch(isTablet, adjustTestimonialChunks, { immediate: true });
           <li
             v-for="(testimonial, idx) in testimonialChunk"
             :key="idx"
-            class="grid cursor-pointer items-center justify-center gap-2 rounded-[20px] bg-green-300 p-4 fine:bg-green-300/85 dark:bg-green-600 dark:fine:bg-green-600/85"
+            class="fine:bg-green-300/85 dark:fine:bg-green-600/85 grid cursor-pointer items-center justify-center gap-2 rounded-[20px] bg-green-300 p-4 dark:bg-green-600"
             @click="selectedReview = testimonial"
           >
             <p>
@@ -122,7 +123,7 @@ watch(isTablet, adjustTestimonialChunks, { immediate: true });
     <Separator />
     <section>
       <h1
-        class="mb-6 bg-linear-to-tl from-sky-500 to-green-500 bg-clip-text px-6 text-center tracking-tight text-transparent brightness-[.85] dark:text-transparent"
+        class="mb-6 bg-linear-to-tl from-sky-500 to-green-500 bg-clip-text px-6 text-center -tracking-widest text-transparent dark:text-transparent"
       >
         Frequently asked questions
       </h1>
@@ -133,7 +134,7 @@ watch(isTablet, adjustTestimonialChunks, { immediate: true });
           :class="
             areQuestionsOpen[index]
               ? 'bg-sky-200 dark:bg-sky-700'
-              : 'bg-sky-200/85 fine:hover:bg-sky-200 dark:bg-sky-600/85 dark:fine:hover:bg-sky-700'
+              : 'fine:hover:bg-sky-200 dark:fine:hover:bg-sky-700 bg-sky-200/85 dark:bg-sky-600/85'
           "
           class="grid cursor-pointer rounded-[20px] p-4 text-base/snug transition-all duration-300 ease-in-out"
         >
@@ -154,7 +155,7 @@ watch(isTablet, adjustTestimonialChunks, { immediate: true });
             }"
           >
             <div class="overflow-hidden">
-              <p class="mb-2 pl-7 pt-2">{{ question.answer }}</p>
+              <p class="mb-2 pt-2 pl-7">{{ question.answer }}</p>
             </div>
           </div>
         </li>
@@ -176,7 +177,7 @@ watch(isTablet, adjustTestimonialChunks, { immediate: true });
           />
         </div>
         <a
-          class="flex cursor-pointer items-center justify-between gap-2 rounded-[20px] bg-green-300 p-4 pl-5 text-base/snug transition-all duration-300 ease-in-out fine:bg-green-300/85 fine:hover:bg-green-300 dark:bg-green-600 fine:dark:bg-green-600/85"
+          class="fine:bg-green-300/85 fine:hover:bg-green-300 fine:dark:bg-green-600/85 flex cursor-pointer items-center justify-between gap-2 rounded-[20px] bg-green-300 p-4 pl-5 text-base/snug transition-all duration-300 ease-in-out dark:bg-green-600"
           :href="selectedReview?.url"
           target="_blank"
         >
