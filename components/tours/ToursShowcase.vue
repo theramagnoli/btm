@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { ref } from '#imports';
-import { SparklesIcon } from '@heroicons/vue/16/solid';
 import { useMediaQuery } from '@vueuse/core';
 import { tours } from 'assets/json/tours';
 import { tourColorDict } from 'assets/json/tourColorDict';
@@ -60,12 +59,6 @@ preloadImages();
           >
             {{ tour.title }}
           </p>
-        </div>
-        <div
-          v-if="tour.id === 'YolasBiking'"
-          class="absolute top-4 right-4 flex items-center rounded-[20px] bg-yellow-500 px-3 py-2 text-sm font-semibold dark:bg-yellow-600"
-        >
-          <SparklesIcon class="mr-2 h-3 w-3" /> NEW
         </div>
       </div>
     </NuxtLink>

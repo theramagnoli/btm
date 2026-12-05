@@ -75,8 +75,8 @@
   background-image: radial-gradient(var(--tw-gradient-stops));
 }
 
-@source inline("{dark:,}bg-{green,lime,sky,stone,emerald,cyan,yellow,slate,blue}-{50,300,700,900}{,/50,/80,/99}");
-@source inline("hover:bg-{green,lime,sky,stone,emerald,cyan,yellow,slate,blue}-{50,300}/80");
+@source inline("{dark:,}bg-{green,sky,stone,emerald,cyan,yellow,slate,blue}-{50,300,700,900}{,/50,/80,/99}");
+@source inline("hover:bg-{green,sky,stone,emerald,cyan,yellow,slate,blue}-{50,300}/80");
 @source inline("{dark:,}bg-stone-{50,950}{,/99}");
 
 @layer base {

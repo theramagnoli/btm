@@ -87,44 +87,6 @@ export const tours: Tour[] = [
     book: '188272',
   },
   {
-    id: 'YolasBiking',
-    title: "Yola's Biking",
-    desc: [
-      'If you like fun, adventure and exercise, join us in our exciting ride into the Mayan jungle, an amazing place full of natural wonders such as beautiful trees, colorful birds and breathtaking cenotes (crystal clear water sinkholes or natural pools).',
-      'We start by riding 10 kms into a beautiful dirt road and we stop to enjoy, swim, snorkel or just relay in a very nice semi open cenote with pristine water. Then we ride back and we visit another breathtaking underground river cenote full of stalactites, stalagmites and rock formations. Then we will enjoy some fruit and drinks and finally back to the meeting point.',
-    ],
-    cover:
-      'https://firebasestorage.googleapis.com/v0/b/boutique-tours-mexico.appspot.com/o/tours%2FYolasBiking%2FGuidesInJungle.png?alt=media&token=ea94e3df-d9a6-4873-9d43-72fd614636ca',
-    images: [
-      {
-        src: 'https://firebasestorage.googleapis.com/v0/b/boutique-tours-mexico.appspot.com/o/tours%2FYolasBiking%2FGuidesInJungle.png?alt=media&token=ea94e3df-d9a6-4873-9d43-72fd614636ca',
-        alt: 'Guides in the jungle',
-        ar: '3:4',
-      },
-      {
-        src: 'https://firebasestorage.googleapis.com/v0/b/boutique-tours-mexico.appspot.com/o/tours%2FYolasBiking%2FBikingGroup.jpg?alt=media&token=10b17b35-6bf7-4a75-8621-d0e80614f48c',
-        alt: 'Group biking in the jungle',
-        ar: '3:4',
-      },
-      {
-        src: 'https://firebasestorage.googleapis.com/v0/b/boutique-tours-mexico.appspot.com/o/tours%2FYolasBiking%2FGuidesInCenote.jpeg?alt=media&token=70c85110-b5cc-40f0-a33d-98733cc26b03',
-        alt: 'Guides in cenote',
-        ar: '4:3',
-      },
-      {
-        src: 'https://firebasestorage.googleapis.com/v0/b/boutique-tours-mexico.appspot.com/o/tours%2FYolasBiking%2FWomenBiking.jpg?alt=media&token=61e62169-d856-40a8-8ded-de11c687f507',
-        alt: 'Women biking in the jungle',
-        ar: '3:4',
-      },
-      {
-        src: 'https://firebasestorage.googleapis.com/v0/b/boutique-tours-mexico.appspot.com/o/tours%2FYolasBiking%2FGuidesSittingInCenote.jpeg?alt=media&token=3eb9fd69-ac53-40b3-8cd9-b163131ef82b',
-        alt: 'Guides sitting in cenote',
-        ar: '3:4',
-      },
-    ],
-    book: '514462',
-  },
-  {
     id: 'Tulum',
     title: 'Tulum',
     desc: [

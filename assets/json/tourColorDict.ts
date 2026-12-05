@@ -1,7 +1,6 @@
 export const tourColorDict = {
   ChichenItza: 'green',
   MayanAdventure: 'green',
-  YolasBiking: 'lime',
   Tulum: 'sky',
   Coba: 'stone',
   EkBalam: 'emerald',

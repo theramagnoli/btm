@@ -1,7 +1,6 @@
 export type TourId =
   | 'ChichenItza'
   | 'MayanAdventure'
-  | 'YolasBiking'
   | 'Tulum'
   | 'Coba'
   | 'EkBalam'

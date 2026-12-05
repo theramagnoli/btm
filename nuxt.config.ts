@@ -65,7 +65,6 @@ export default defineNuxtConfig({
         '/tours/SianKaan&PuntaAllen',
         '/tours/Kayaking&Snorkeling',
         '/tours/MayanAdventure',
-        '/tours/YolasBiking',
       ],
     },
   },
