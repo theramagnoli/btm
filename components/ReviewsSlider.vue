@@ -1,22 +1,19 @@
 <script setup lang="ts">
 import { onUnmounted, ref } from '#imports';
 import reviews from 'assets/json/reviews';
+import { HugeiconsIcon } from '@hugeicons/vue';
 import {
-  ChevronLeftIcon,
-  ChevronRightIcon,
+  ArrowLeft01Icon,
+  ArrowRight01Icon,
   StarIcon,
-} from '@heroicons/vue/16/solid';
+} from '@hugeicons/core-free-icons';
 import type { Review } from '~/types/Review';
-
-const emit = defineEmits<{
-  (event: 'review-clicked', data: Review): void;
-}>();
 
 const sliderIsPlaying = ref(true);
 const sliderInterval = ref<NodeJS.Timer | null>();
 const isImageLoaded = ref<Boolean[]>([]);
 const msBetweenSlides = 3500;
-const slideDesktopPx = 440;
+const slideDesktopPx = 376;
 const typedReviews = ref<Review[]>(Object.values(reviews));
 
 function preloadImages() {
@@ -83,28 +80,27 @@ autoplaySlider();
 <template>
   <div class="relative">
     <ul
-      class="desktop::mt-0 mt-6 flex max-w-[100dvw] snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth laptop:max-w-[545px] laptop:gap-8 laptop:rounded-[30px]"
+      class="desktop:mt-0 mt-6 flex max-w-[100dvw] snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth laptop:max-w-[545px] laptop:rounded-lg"
       id="slider:reviews"
     >
       <li
         v-for="(review, index) in typedReviews"
         :key="index"
-        class="group cursor-pointer snap-center first:ml-6 last:mr-6 laptop:snap-start laptop:first:snap-start laptop:last:snap-end"
-        @click="emit('review-clicked', review)"
+        class="snap-center first:ml-6 last:mr-6 laptop:snap-start laptop:first:ml-0 laptop:last:mr-0"
       >
         <div
-          class="relative m-auto overflow-hidden rounded-[30px] transition-all"
+          class="relative m-auto overflow-hidden rounded-lg ring-1 ring-inset ring-black/5 transition-all dark:ring-white/10"
         >
           <Transition name="fade" :duration="400">
             <NuxtImg
               format="webp"
               :src="review.img ?? ''"
               :lazy="true"
-              class="absolute inset-0 h-full w-full object-cover object-center transition-all duration-300 ease-in-out"
+              class="absolute inset-0 h-full w-full object-cover object-center"
               v-if="isImageLoaded[index]"
             />
             <div
-              class="dark:stone-600 absolute inset-0 h-full w-full animate-pulse rounded-[30px] bg-stone-300 opacity-30 laptop:rounded-none"
+              class="absolute inset-0 h-full w-full animate-pulse rounded-lg bg-stone-300 opacity-30 laptop:rounded-none dark:bg-stone-600"
               v-else
             />
           </Transition>
@@ -117,14 +113,15 @@ autoplaySlider();
           >
             <div class="grid w-full justify-center">
               <div class="flex justify-center gap-1">
-                <StarIcon
+                <HugeiconsIcon
+                  :icon="StarIcon"
                   v-for="n in 5"
                   :key="n"
-                  class="size-5 fill-amber-400 drop-shadow-md dark:fill-amber-600"
+                  class="size-5 fill-amber-400 text-amber-400 drop-shadow-md dark:fill-amber-600 dark:text-amber-600"
                 />
               </div>
               <p
-                class="tracking-loose mt-2 text-center font-medium leading-snug text-stone-100 drop-shadow-xl laptop:text-xl"
+                class="mt-2 text-center text-base leading-snug font-light text-stone-100 drop-shadow-xl"
               >
                 {{ review.headline }}
               </p>
@@ -134,19 +131,19 @@ autoplaySlider();
       </li>
     </ul>
     <div
-      class="desktop::mt-0 absolute right-10 top-4 mt-6 hidden gap-2 rounded-full bg-stone-100/40 p-1 backdrop-blur-xl tablet:flex laptop:right-4 dark:bg-stone-800/40"
+      class="desktop:mt-0 absolute right-10 top-4 mt-6 hidden gap-2 rounded-full bg-stone-100/40 p-1 ring-1 ring-inset ring-black/5 backdrop-blur-xl tablet:flex laptop:right-4 dark:bg-stone-800/40 dark:ring-white/10"
     >
       <button
         @click="scrollBack"
-        class="grid h-6 w-6 items-center justify-center rounded-full bg-gray-100/40 text-stone-900 transition-all hover:bg-stone-200 dark:bg-black/40 dark:text-stone-200 dark:hover:bg-black"
+        class="grid h-6 w-6 cursor-pointer items-center justify-center rounded-full bg-gray-100/40 text-stone-900 transition-all hover:bg-stone-200 dark:bg-black/40 dark:text-stone-200 dark:hover:bg-black"
       >
-        <ChevronLeftIcon class="h-6 w-6" />
+        <HugeiconsIcon :icon="ArrowLeft01Icon" :stroke-width="1.5" class="size-5" />
       </button>
       <button
         @click="scrollNext"
-        class="grid h-6 w-6 items-center justify-center rounded-full bg-gray-100/40 text-stone-900 transition-all hover:bg-stone-200 dark:bg-black/40 dark:text-stone-200 dark:hover:bg-black"
+        class="grid h-6 w-6 cursor-pointer items-center justify-center rounded-full bg-gray-100/40 text-stone-900 transition-all hover:bg-stone-200 dark:bg-black/40 dark:text-stone-200 dark:hover:bg-black"
       >
-        <ChevronRightIcon class="h-6 w-6" />
+        <HugeiconsIcon :icon="ArrowRight01Icon" :stroke-width="1.5" class="size-5" />
       </button>
     </div>
   </div>

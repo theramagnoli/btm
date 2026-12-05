@@ -35,7 +35,7 @@ export default defineNuxtConfig({
         },
         {
           rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&family=Lexend+Exa:wght@100..900&family=Syne:wght@400..800&display=swap',
+          href: 'https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&family=Outfit:wght@200..700&display=swap',
         },
         {
           rel: 'icon',

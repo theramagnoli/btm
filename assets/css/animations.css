@@ -12,7 +12,7 @@
 
 .fade-enter-active,
 .fade-leave-active {
-  transition: opacity 0.4s;
+  transition: opacity 0.25s;
 }
 
 .fade-enter-from,
@@ -28,7 +28,7 @@
 .slide-up-leave-active,
 .slide-down-enter-active,
 .slide-down-leave-active {
-  transition: all 0.4s;
+  transition: all 0.25s;
 }
 
 .slide-left-enter-from,

@@ -36,26 +36,26 @@ preloadImages();
       class="group relative grid h-80"
     >
       <div
-        class="relative h-full overflow-hidden rounded-[30px] border-green-50/20"
+        class="relative h-full overflow-hidden rounded-lg ring-1 ring-inset ring-black/5 dark:ring-white/10"
       >
         <Transition name="fade" :duration="400">
           <NuxtImg
             format="webp"
             :src="tour.cover ?? ''"
             :lazy="true"
-            class="absolute inset-0 h-full w-full object-cover object-center transition-all group-hover:scale-105"
+            class="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-300 delay-50 ease-out group-hover:scale-[1.04]"
             v-if="isImageLoaded[i]"
           />
           <div
-            class="laptop:rounded-none absolute inset-0 h-full w-full animate-pulse rounded-[30px] bg-gray-500 opacity-30"
+            class="laptop:rounded-none absolute inset-0 h-full w-full animate-pulse rounded-lg bg-gray-500 opacity-30"
             v-else
           />
         </Transition>
         <div
-          class="bg-gradient-radial-to-t absolute right-0 bottom-0 left-0 h-32 w-auto overflow-hidden rounded-t-xs rounded-b-xs from-gray-900 p-4"
+          class="bg-gradient-radial-to-t absolute right-0 bottom-0 left-0 h-32 w-auto overflow-hidden rounded-t-xs rounded-b-xs from-gray-900 p-1"
         >
           <p
-            :class="`font-display absolute inset-x-4 bottom-4 flex items-center justify-between rounded-[20px] p-4 font-medium -tracking-widest backdrop-blur-lg transition-all bg-${tourColorDict[tour.id]}-300 dark:bg-${tourColorDict[tour.id]}-700`"
+            :class="`font-display absolute inset-x-1 bottom-1 flex items-center justify-between rounded-sm p-3.5 text-lg font-light tracking-normal ring-1 ring-inset ring-black/5 backdrop-blur-lg transition-all dark:ring-white/10 bg-${tourColorDict[tour.id]}-300 dark:bg-${tourColorDict[tour.id]}-700`"
           >
             {{ tour.title }}
           </p>

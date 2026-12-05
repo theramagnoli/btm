@@ -1,6 +1,6 @@
 <template>
   <div
-    class="mx-auto mb-8 mt-10 h-2 w-1/3 rounded-full bg-stone-100 dark:bg-stone-800"
+    class="mx-auto my-12 h-px w-24 rounded-full bg-stone-300/70 dark:bg-stone-700/70"
   />
 </template>
 

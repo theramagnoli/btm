@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/vue/16/solid';
+import { HugeiconsIcon } from '@hugeicons/vue';
+import { ArrowLeft01Icon, ArrowRight01Icon } from '@hugeicons/core-free-icons';
 import { ref } from 'vue';
 import { useMediaQuery } from '@vueuse/core';
 
@@ -103,10 +104,10 @@ onUnmounted(() => {
 <template>
   <div class="relative w-full">
     <ul
-      class="flex snap-mandatory overflow-hidden scroll-smooth laptop:rounded-[35px]"
+      class="laptop:rounded-lg flex snap-mandatory overflow-hidden scroll-smooth"
       :class="{
         'snap-x gap-x-6 overflow-x-auto': props.orientation === 'horizontal',
-        'pointer-events-none snap-y flex-col gap-y-6 overflow-y-auto laptop:h-[90dvh] laptop:max-h-[725px]':
+        'laptop:h-[90dvh] laptop:max-h-[725px] pointer-events-none snap-y flex-col gap-y-6 overflow-y-auto':
           props.orientation === 'vertical',
       }"
       id="slider"
@@ -114,13 +115,13 @@ onUnmounted(() => {
       <li
         v-for="(img, i) of images"
         :key="i"
-        class="max-w-[75dvw] snap-center first:ml-6 last:mr-6 laptop:snap-start laptop:first:ml-0 laptop:last:mr-0"
+        class="laptop:snap-start laptop:first:ml-0 laptop:last:mr-0 max-w-[75dvw] snap-center first:ml-6 last:mr-6"
         :class="{
           'h-[320px]': props.orientation === 'horizontal',
         }"
       >
         <div
-          class="relative h-full w-full overflow-hidden rounded-[35px] transition-all"
+          class="relative h-full w-full overflow-hidden rounded-lg ring-1 ring-inset ring-black/5 transition-all dark:ring-white/10"
           :class="{
             'aspect-[4/4]': img.ar === '4:3',
             'aspect-[3/4]': img.ar === '3:4',
@@ -136,32 +137,34 @@ onUnmounted(() => {
             v-if="isImageLoaded[i]"
           />
           <div
-            class="h-full w-full animate-pulse rounded-[35px] bg-gray-500 opacity-30 laptop:rounded-none"
+            class="laptop:rounded-none h-full w-full animate-pulse rounded-lg bg-gray-500 opacity-30"
             v-else
           />
         </div>
       </li>
     </ul>
     <div
-      class="absolute right-10 top-4 flex-row gap-2 rounded-full bg-stone-100/40 p-1 backdrop-blur-xl tablet:flex laptop:right-4 laptop:flex-col dark:bg-stone-800/40"
+      class="tablet:flex laptop:right-4 laptop:flex-col absolute top-4 right-10 flex-row gap-2 rounded-full bg-stone-100/40 p-1 ring-1 ring-inset ring-black/5 backdrop-blur-xl dark:bg-stone-800/40 dark:ring-white/10"
       v-if="!isMobile"
     >
       <button
         @click="scrollBack"
-        class="grid size-6 items-center justify-center rounded-full bg-gray-100/40 text-stone-900 transition-all hover:bg-stone-200 dark:bg-black/40 dark:text-stone-200 dark:hover:bg-black"
+        class="grid size-6 cursor-pointer items-center justify-center rounded-full bg-gray-100/40 text-stone-900 transition-all hover:bg-stone-200 dark:bg-black/40 dark:text-stone-200 dark:hover:bg-black"
       >
-        <ChevronLeftIcon
-          class="size-6 laptop:rotate-90"
-          :class="props.orientation === 'vertical' ? 'mb-[3px]' : 'mr-[2px]'"
+        <HugeiconsIcon
+          :icon="ArrowLeft01Icon"
+          :stroke-width="1.5"
+          class="laptop:rotate-90 size-5"
         />
       </button>
       <button
         @click="scrollNext"
-        class="grid size-6 items-center justify-center rounded-full bg-gray-100/40 text-stone-900 transition-all hover:bg-stone-200 dark:bg-black/40 dark:text-stone-200 dark:hover:bg-black"
+        class="grid size-6 cursor-pointer items-center justify-center rounded-full bg-gray-100/40 text-stone-900 transition-all hover:bg-stone-200 dark:bg-black/40 dark:text-stone-200 dark:hover:bg-black"
       >
-        <ChevronRightIcon
-          class="size-6 laptop:rotate-90"
-          :class="props.orientation === 'vertical' ? 'mb-[3px]' : 'ml-[2px]'"
+        <HugeiconsIcon
+          :icon="ArrowRight01Icon"
+          :stroke-width="1.5"
+          class="laptop:rotate-90 size-5"
         />
       </button>
     </div>

@@ -19,7 +19,7 @@ useHeadSafe({
   >
     <div class="grid gap-4 px-6 laptop:pt-6 desktop:mt-4">
       <h1
-        class="bg-linear-to-t from-yellow-600 to-emerald-600 bg-clip-text text-4xl -tracking-widest text-transparent tablet:text-5xl laptop:mb-4 dark:text-transparent"
+        class="bg-linear-to-t from-amber-800 to-emerald-900 bg-clip-text text-4xl/[1.06] text-transparent tablet:text-5xl/[1.06] laptop:mb-4 dark:from-amber-200 dark:to-emerald-200"
       >
         Find your <br />
         perfect <br />

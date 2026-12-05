@@ -2,7 +2,8 @@
 import FacebookLogo from '/assets/icons/FacebookLogo';
 import InstagramLogo from '/assets/icons/InstagramLogo';
 import TripAdvisorLogo from '/assets/icons/TripAdvisorLogo';
-import { PhoneIcon, AtSymbolIcon } from '@heroicons/vue/16/solid';
+import { HugeiconsIcon } from '@hugeicons/vue';
+import { Call02Icon, AtIcon } from '@hugeicons/core-free-icons';
 </script>
 
 <template>
@@ -23,9 +24,9 @@ import { PhoneIcon, AtSymbolIcon } from '@heroicons/vue/16/solid';
         class="z-10 grid max-w-5xl items-center justify-between gap-8 px-6 laptop:flex laptop:justify-start"
       >
         <div class="mb-auto grid gap-2 laptop:max-w-[calc(66%)]">
-          <h2 class="mb-2 text-xl font-semibold">About us</h2>
+          <h2 class="mb-2 text-xl font-normal">About us</h2>
           <p>
-            <span class="font-medium">Boutique Tours Mexico</span>
+            <span class="font-normal">Boutique Tours Mexico</span>
             is a wonderful family-owned business that treat you like family.
             There tours are uniquely planned and executed. It is pure perfection
             from start to finish.
@@ -46,9 +47,9 @@ import { PhoneIcon, AtSymbolIcon } from '@heroicons/vue/16/solid';
           class="flex flex-col gap-x-10 gap-y-4 tablet:flex-row laptop:flex-col"
         >
           <div class="grid gap-4">
-            <h2 class="w-full text-xl font-semibold">Get in touch with us</h2>
+            <h2 class="w-full text-xl font-normal">Get in touch with us</h2>
             <div class="flex items-center gap-2">
-              <PhoneIcon class="h-4" />
+              <HugeiconsIcon :icon="Call02Icon" :stroke-width="1.5" class="size-4" />
               <a
                 class="underline decoration-emerald-900/50 decoration-dotted decoration-2 underline-offset-4"
                 href="tel:+529842347535"
@@ -57,7 +58,7 @@ import { PhoneIcon, AtSymbolIcon } from '@heroicons/vue/16/solid';
               </a>
             </div>
             <div class="flex items-center gap-2">
-              <AtSymbolIcon class="h-4" />
+              <HugeiconsIcon :icon="AtIcon" :stroke-width="1.5" class="size-4" />
               <a
                 class="underline decoration-emerald-900/50 decoration-dotted decoration-2 underline-offset-4"
                 href="mailto:contact@boutiquetoursmexico.com"
@@ -69,7 +70,7 @@ import { PhoneIcon, AtSymbolIcon } from '@heroicons/vue/16/solid';
 
           <div class="flex flex-col gap-4">
             <h2
-              class="hidden text-nowrap text-xl font-semibold tablet:block laptop:hidden"
+              class="hidden text-nowrap text-xl font-normal tablet:block laptop:hidden"
             >
               Find us on...
             </h2>
@@ -79,21 +80,21 @@ import { PhoneIcon, AtSymbolIcon } from '@heroicons/vue/16/solid';
               <a
                 href="https://www.facebook.com/BoutiqueToursMexico/"
                 target="_blank"
-                class="flex size-10 items-center justify-center rounded-[15px] border-stone-200 bg-blue-600"
+                class="flex size-10 items-center justify-center rounded-md bg-blue-600 ring-1 ring-inset ring-black/5 transition-[translate,box-shadow] duration-200 delay-50 ease-out hover:-translate-y-0.5 hover:shadow-md dark:ring-white/10"
               >
                 <FacebookLogo class="size-6 fill-white stroke-transparent" />
               </a>
               <a
                 href="https://www.tripadvisor.com.mx/Attraction_Review-g150812-d12246056-Reviews-Boutique_Tours_Mexico-Playa_del_Carmen_Yucatan_Peninsula.html"
                 target="_blank"
-                class="flex size-10 items-center justify-center rounded-[15px] border-stone-200 bg-green-700"
+                class="flex size-10 items-center justify-center rounded-md bg-green-700 ring-1 ring-inset ring-black/5 transition-[translate,box-shadow] duration-200 delay-50 ease-out hover:-translate-y-0.5 hover:shadow-md dark:ring-white/10"
               >
                 <TripAdvisorLogo class="size-6 fill-white stroke-transparent" />
               </a>
               <a
                 href="https://www.instagram.com/boutiquetoursmexico/"
                 target="_blank"
-                class="flex size-10 items-center justify-center rounded-[15px] border-stone-200 bg-linear-to-bl from-indigo-600 via-pink-600 to-yellow-500"
+                class="flex size-10 items-center justify-center rounded-md bg-linear-to-bl from-indigo-600 via-pink-600 to-yellow-500 ring-1 ring-inset ring-black/5 transition-[translate,box-shadow] duration-200 delay-50 ease-out hover:-translate-y-0.5 hover:shadow-md dark:ring-white/10"
               >
                 <InstagramLogo class="size-6 fill-white stroke-transparent" />
               </a>
