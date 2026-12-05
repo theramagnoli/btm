@@ -1,20 +1,56 @@
 <script setup lang="ts">
 import { testimonials, faq, benefits, pitch } from 'assets/json/home';
-import { StarIcon } from '@heroicons/vue/16/solid';
+import { HugeiconsIcon } from '@hugeicons/vue';
+import {
+  ArrowRight02Icon,
+  ArrowRight01Icon,
+  CheckmarkBadge01Icon,
+  Dish02Icon,
+  FinsIcon,
+  HutIcon,
+  SoftDrink02Icon,
+  SparklesIcon,
+  TicketCheckIcon,
+  UserStar01Icon,
+  VanIcon,
+} from '@hugeicons/core-free-icons';
 import MainSlider from '../components/ReviewsSlider.vue';
 import { useMediaQuery } from '@vueuse/core';
-import {
-  ArrowRightIcon,
-  ChevronRightIcon,
-  ArrowTopRightOnSquareIcon,
-} from '@heroicons/vue/16/solid';
 import { watch, ref } from 'vue';
 import type { Review } from '~/types/Review';
+
+const benefitIcons = [
+  HutIcon,
+  SparklesIcon,
+  UserStar01Icon,
+  TicketCheckIcon,
+  SoftDrink02Icon,
+  Dish02Icon,
+  FinsIcon,
+  VanIcon,
+  CheckmarkBadge01Icon,
+];
+
+const benefitItems = benefits.map((label, i) => ({
+  label,
+  icon: benefitIcons[i] ?? CheckmarkBadge01Icon,
+}));
 
 const testimonialChunks = ref<Review[][]>([]);
 const isTablet = useMediaQuery('(max-width: 999px)');
 const areQuestionsOpen = ref<boolean[]>([false, false]);
 const selectedReview = ref<Review | null>(null);
+const selectedReviewEl = ref<HTMLElement | null>(null);
+
+function openReviewModal(review: Review, el: HTMLElement) {
+  selectedReviewEl.value = el;
+  selectedReview.value = review;
+}
+
+function closeReviewModal() {
+  selectedReview.value = null;
+  selectedReviewEl.value = null;
+}
 
 function adjustTestimonialChunks() {
   const chunkSize = isTablet.value ? 4 : 3;
@@ -38,46 +74,56 @@ watch(isTablet, adjustTestimonialChunks, { immediate: true });
     >
       <div class="laptop:px-0 m-auto w-full space-y-6 px-6">
         <h1
-          class="tablet:text-5xl bg-linear-to-tl from-sky-600 to-green-600 bg-clip-text text-4xl -tracking-widest text-transparent dark:text-transparent"
+          class="tablet:text-5xl/[1.06] bg-linear-to-tl from-sky-900 to-emerald-800 bg-clip-text text-4xl/[1.06] text-transparent dark:from-sky-200 dark:to-emerald-200"
         >
           Not a tour, <br />
           but an amazing <br />
           experience
         </h1>
         <p>
-          In <span class="font-medium">Boutique Tours Mexico</span> we offer you
+          In <span class="font-normal">Boutique Tours Mexico</span> we offer you
           extraordinary experiences for your adventures in Mexico.
         </p>
         <NuxtLink
           to="/tours"
-          class="group fine:bg-green-300/85 fine:hover:bg-green-300 dark:fine:bg-green-600/85 relative flex cursor-pointer items-center justify-between gap-2 overflow-hidden rounded-[20px] bg-green-300 p-4 pl-5 text-base/snug transition-all duration-300 ease-in-out dark:bg-green-600"
+          class="group fine:bg-green-300/85 fine:hover:bg-green-300 dark:fine:bg-green-600/85 relative flex cursor-pointer items-center justify-between gap-2 overflow-hidden rounded-lg bg-green-300 p-4 pl-5 text-base/snug ring-1 ring-black/5 transition-all delay-50 duration-200 ease-in-out ring-inset dark:bg-green-600 dark:ring-white/10"
         >
           <WavesPatternGradient
-            class="absolute right-0 opacity-10 transition-all duration-700 ease-in-out group-hover:translate-x-4 group-hover:scale-110 group-hover:opacity-40"
+            class="absolute right-0 opacity-10 transition-all delay-50 duration-500 ease-in-out group-hover:translate-x-4 group-hover:scale-110 group-hover:opacity-40"
           />
           Discover our destinations
-          <ArrowRightIcon class="size-5" />
+          <HugeiconsIcon
+            :icon="ArrowRight02Icon"
+            :stroke-width="1.5"
+            class="size-5 transition-transform delay-50 duration-200 ease-out group-hover:translate-x-1"
+          />
         </NuxtLink>
       </div>
-      <MainSlider
-        @review-clicked="(clickedReview) => (selectedReview = clickedReview)"
-      />
+      <MainSlider />
     </section>
     <Separator />
     <section class="flex w-full flex-col items-center justify-center">
       <ul
-        class="child:flex child:items-center child:gap-x-2 tablet:justify-center mx-6 mb-8 flex max-w-2xl flex-row flex-wrap items-center gap-2"
+        class="tablet:flex tablet:flex-wrap tablet:items-center tablet:justify-center tablet:gap-x-6 tablet:gap-y-3 grid w-full max-w-4xl grid-cols-1 gap-y-3.5 px-6"
       >
-        <li v-for="benefit in benefits">
-          <span
-            class="font-display -my-4 pb-1 text-6xl font-bold text-sky-300 dark:text-sky-700"
-            >·</span
-          >
-          {{ benefit }}
+        <li
+          v-for="(item, i) in benefitItems"
+          :key="i"
+          class="tablet:items-center flex items-start gap-2.5"
+        >
+          <HugeiconsIcon
+            :icon="item.icon"
+            :stroke-width="1.5"
+            class="tablet:mt-0 mt-0.5 size-5 shrink-0 text-sky-600 dark:text-sky-400"
+          />
+          <span class="text-sm/relaxed text-stone-800 dark:text-stone-200">
+            {{ item.label }}
+          </span>
         </li>
       </ul>
+      <Separator />
       <h1
-        class="mb-6 bg-linear-to-tl from-emerald-500 to-sky-500 bg-clip-text px-6 text-center -tracking-widest text-transparent dark:text-transparent"
+        class="mb-6 bg-linear-to-tl from-emerald-900 to-sky-800 bg-clip-text px-6 text-center text-transparent dark:from-emerald-200 dark:to-sky-200"
       >
         We help you discover the best of Mexico!
       </h1>
@@ -86,7 +132,7 @@ watch(isTablet, adjustTestimonialChunks, { immediate: true });
     <Separator />
     <section>
       <h1
-        class="mb-4 bg-linear-to-tl from-green-500 to-emerald-500 bg-clip-text px-6 text-center -tracking-widest text-transparent dark:text-transparent"
+        class="mb-4 bg-linear-to-tl from-green-900 to-emerald-800 bg-clip-text px-6 text-center text-transparent dark:from-green-200 dark:to-emerald-200"
       >
         Don't just take our word for it
       </h1>
@@ -95,7 +141,7 @@ watch(isTablet, adjustTestimonialChunks, { immediate: true });
       </p>
 
       <div
-        class="desktop-px-0 tablet:grid-cols-2 laptop:grid-cols-3 grid gap-6 px-6"
+        class="desktop:px-0 tablet:grid-cols-2 laptop:grid-cols-3 grid gap-6 px-6"
       >
         <ul
           v-for="(testimonialChunk, index) in testimonialChunks"
@@ -105,16 +151,18 @@ watch(isTablet, adjustTestimonialChunks, { immediate: true });
           <li
             v-for="(testimonial, idx) in testimonialChunk"
             :key="idx"
-            class="fine:bg-green-300/85 dark:fine:bg-green-600/85 grid cursor-pointer items-center justify-center gap-2 rounded-[20px] bg-green-300 p-4 dark:bg-green-600"
-            @click="selectedReview = testimonial"
+            class="fine:bg-green-300/85 dark:fine:bg-green-600/85 relative grid cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg bg-green-300 p-4 ring-1 ring-black/5 transition-[translate,box-shadow,background-color] delay-50 duration-200 ease-out ring-inset hover:-translate-y-0.5 hover:shadow-md dark:bg-green-600 dark:ring-white/10"
+            :class="{
+              'pointer-events-none opacity-0':
+                selectedReview?.url === testimonial.url,
+            }"
+            @click="
+              (e) =>
+                openReviewModal(testimonial, e.currentTarget as HTMLElement)
+            "
           >
             <p>
               {{ testimonial.headline }}
-            </p>
-            <p
-              class="mt-2 w-full text-right font-medium text-stone-950 dark:text-stone-100"
-            >
-              {{ testimonial.author }}
             </p>
           </li>
         </ul>
@@ -123,7 +171,7 @@ watch(isTablet, adjustTestimonialChunks, { immediate: true });
     <Separator />
     <section>
       <h1
-        class="mb-6 bg-linear-to-tl from-sky-500 to-green-500 bg-clip-text px-6 text-center -tracking-widest text-transparent dark:text-transparent"
+        class="mb-10 bg-linear-to-tl from-sky-900 to-green-800 bg-clip-text px-6 text-center text-transparent dark:from-sky-200 dark:to-green-200"
       >
         Frequently asked questions
       </h1>
@@ -136,56 +184,40 @@ watch(isTablet, adjustTestimonialChunks, { immediate: true });
               ? 'bg-sky-200 dark:bg-sky-700'
               : 'fine:hover:bg-sky-200 dark:fine:hover:bg-sky-700 bg-sky-200/85 dark:bg-sky-600/85'
           "
-          class="grid cursor-pointer rounded-[20px] p-4 text-base/snug transition-all duration-300 ease-in-out"
+          class="grid cursor-pointer rounded-lg p-4 text-base/snug ring-1 ring-black/5 transition-all delay-50 duration-200 ease-in-out ring-inset dark:ring-white/10"
         >
           <div class="flex items-center justify-start gap-2">
-            <ChevronRightIcon
-              class="h-5 w-5 transform transition-all duration-300 ease-in-out"
+            <HugeiconsIcon
+              :icon="ArrowRight01Icon"
+              :stroke-width="1.5"
+              class="size-5 transform transition-all duration-100 ease-in-out"
               :class="{ 'rotate-90': areQuestionsOpen[index] }"
             />
-            <p class="w-full font-medium text-stone-950 dark:text-stone-100">
+            <p class="w-full text-stone-950 dark:text-stone-100">
               {{ question.question }}
             </p>
           </div>
           <div
-            class="grid transition-all duration-300 ease-in-out"
+            class="grid transition-all duration-200 ease-in-out"
             :class="{
               'grid-rows-[1fr]': areQuestionsOpen[index],
               'grid-rows-[0fr]': !areQuestionsOpen[index],
             }"
           >
             <div class="overflow-hidden">
-              <p class="mb-2 pt-2 pl-7">{{ question.answer }}</p>
+              <p class="mb-2 ml-2.25 border-l border-sky-950/20 pt-2 pl-4.5">
+                {{ question.answer }}
+              </p>
             </div>
           </div>
         </li>
       </ul>
     </section>
-    <ResponsiveModal
-      :is-open="selectedReview !== null"
-      @close="selectedReview = null"
-    >
-      <div class="grid gap-4">
-        <p class="text-base/[1.4]">
-          {{ selectedReview?.headline }}
-        </p>
-        <div class="-mt-2 flex justify-start gap-1">
-          <StarIcon
-            v-for="n in 5"
-            :key="n"
-            class="size-5 fill-amber-400 dark:fill-amber-600"
-          />
-        </div>
-        <a
-          class="fine:bg-green-300/85 fine:hover:bg-green-300 fine:dark:bg-green-600/85 flex cursor-pointer items-center justify-between gap-2 rounded-[20px] bg-green-300 p-4 pl-5 text-base/snug transition-all duration-300 ease-in-out dark:bg-green-600"
-          :href="selectedReview?.url"
-          target="_blank"
-        >
-          <span>Read full review on Trip Advisor</span>
-          <ArrowTopRightOnSquareIcon class="fill-contrast size-5 min-w-5" />
-        </a>
-      </div>
-    </ResponsiveModal>
+    <ReviewMorphModal
+      :review="selectedReview"
+      :source-el="selectedReviewEl"
+      @close="closeReviewModal"
+    />
   </div>
 </template>
 
