@@ -85,19 +85,19 @@ function toFareHarbor() {
 
 <template>
   <div
-    class="fixed z-50 -ml-[50px] -mt-[100px] h-[200px] w-[calc(100%+100px)] blur-md transition-all duration-200 ease-in-out"
+    class="fixed z-50 -mt-25 -ml-12.5 h-50 w-[calc(100%+100px)] blur-md transition-all duration-200 ease-in-out"
     :class="!isScrollY0 && navBlurClass"
   />
   <div class="fixed z-50 w-full" ref="navbar">
     <div
-      class="relative m-auto flex h-20 max-w-5xl items-center justify-between px-6 py-4 laptop:grid laptop:grid-cols-3"
+      class="laptop:grid laptop:grid-cols-3 relative m-auto flex h-20 max-w-5xl items-center justify-between px-6 py-4"
     >
       <div class="flex gap-8">
         <NuxtLink to="/">
           <img
             src="../assets/logos/logo.png"
             alt="Boutique Tours Mexico Logo"
-            class="h-10 brightness-[.20] transition-all tablet:h-12 dark:brightness-100"
+            class="tablet:h-12 h-10 brightness-[.20] transition-all dark:brightness-100"
             :class="{
               'dark:opacity-[.80] dark:brightness-[20]':
                 isInTour && !isModalOpen,
@@ -106,9 +106,9 @@ function toFareHarbor() {
         </NuxtLink>
       </div>
 
-      <nav class="flex justify-center gap-4 laptop:gap-8" id="menu">
+      <nav class="laptop:gap-8 flex justify-center gap-4" id="menu">
         <div
-          class="absolute bottom-5 h-1 rounded-[35px] transition-all tablet:bottom-6"
+          class="tablet:bottom-5.5 absolute bottom-5 h-1.5 rounded-[35px] transition-all"
           :class="{
             'bg-sky-300/85 dark:bg-sky-600/85': !isInTour,
             'bg-stone-950/85 dark:bg-stone-100/85': isInTour,
@@ -120,7 +120,7 @@ function toFareHarbor() {
             v-for="route in routes"
             :key="route.path"
             :id="route.path"
-            class="pb-1 pt-1 font-display uppercase tracking-wide text-stone-950 dark:text-stone-100"
+            class="font-display pt-1 pb-1 tracking-tighter text-stone-950 uppercase dark:text-stone-100"
           >
             <NuxtLink :to="route.path" class="relative font-medium">
               {{ route.name }}
@@ -132,11 +132,11 @@ function toFareHarbor() {
       <div class="flex items-center justify-end gap-4" v-if="!isLargeMobile">
         <button
           @click="toFareHarbor"
-          class="group flex items-center justify-center whitespace-nowrap rounded-full bg-sky-200 p-2 pl-4 font-display text-base font-medium uppercase drop-shadow-[0px_10px_25px_rgba(0,0,0,0.20)] transition-all duration-300 ease-in-out tablet:pr-2 fine:bg-sky-200/70 dark:bg-sky-600"
+          class="group font-display tablet:pr-2 fine:bg-sky-200/70 flex items-center justify-center rounded-full bg-sky-200 p-2 pl-4 text-base font-medium tracking-tighter whitespace-nowrap uppercase drop-shadow-[0px_10px_25px_rgba(0,0,0,0.20)] transition-all duration-300 ease-in-out dark:bg-sky-600"
         >
           Book now
           <FareHarborLogo
-            class="ml-3 h-8 w-8 fill-stone-200 transition-all group-hover:rotate-90"
+            class="ml-3 h-8 w-8 fill-stone-200 transition-all group-hover:rotate-20"
           />
         </button>
       </div>

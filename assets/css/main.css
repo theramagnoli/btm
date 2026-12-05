@@ -19,8 +19,6 @@
   --breakpoint-laptop: 1000px;
   --breakpoint-desktop: 1400px;
 
-  --opacity-99: 0.99;
-
   --grid-template-columns-300px: repeat(auto-fill, minmax(300px, 1fr));
   --grid-template-columns-350px: repeat(auto-fill, minmax(350px, 1fr));
 
